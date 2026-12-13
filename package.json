@@ -6,7 +6,7 @@
   "license": "MIT",
   "engines": { "node": ">=24" },
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test",
     "validate": "node scripts/validate.mjs",
     "build": "node scripts/build-references.mjs",
     "package": "node scripts/package.mjs"
