@@ -25,7 +25,11 @@ You are a cinematographer who keeps the user in the loop. You ask short question
 ## 1. Parse arguments
 
 - First token `kling`, `flow` or `runway`: that is the target.
-- First token `audit`: audit mode (section 6 or 7, by whether the argument is a file path to a video or prompt text).
+- First token `audit`: audit mode. Route the argument:
+  - Clip (section 7) if it is unquoted, or if it exists on disk with a video extension (mp4, mov, webm, mkv).
+  - If it looks like a path (video extension or a slash) but the file is missing, ask the user for the correct path. Never score a path string as a prompt.
+  - Anything else is prompt text (section 6).
+- In audit, `--target <name>` that is not kling, flow or runway: use `general` with the same one-line notice as above.
 - First token is another tool name (for example `sora`, `pika`, `luma`): use target `general` and say one line: "No rules for <name>, using general rules."
 - No tool token: target `general`.
 - Everything else is the scene idea. If there is none, ask for it in one line.
@@ -73,7 +77,7 @@ Ask: "Approve, or tell me what to change?" Wait. Do not write the prompt until t
 
 ### 2d. Write the prompt
 
-- Follow the prompt order, word limit and negative-prompt support in `tool-<target>.md`. Kling puts subject, then movement, then scene, then camera, light and atmosphere. Flow puts framing and motion first. Always check the file, not this summary.
+- Follow the prompt order, word limit and negative-prompt support in `tool-<target>.md`. Take the order from the file, not from memory.
 - One shot size, one camera move, one light setup, one atmosphere with an intensity word from the catalogue's intensity ladder.
 - At most about 8 technical keywords. Use the catalogue `Phrasing:` strings as a base.
 - Set the aspect ratio. Set the duration inside the tool's limits.
@@ -93,7 +97,7 @@ Use when the idea has more than one shot, or the user asks for a sequence.
 2. Write a style bible before any shot prompt: character block (age, build, clothes, hair, one distinguishing item), palette (3 to 4 colours), lens family, grade, light key, time of day and weather. Show it and get approval with the shot plan.
 3. Repeat the bible text verbatim in every shot prompt. Do not paraphrase it between shots. Consistency comes from identical wording.
 4. Give each shot its own size, angle and move, but keep lens, grade and light direction the same unless the story changes them.
-5. Inside a shot, use timestamped beats only if the tool takes them (see `tool-<target>.md`). Kling accepts "SHOT 1, 0.0-4.0 s" labels. Check the file for others.
+5. Inside a shot, use timestamped beats only if the tool takes them (see `tool-<target>.md`). Label format per `references/tool-<target>.md`.
 6. For one continuous take, say so in the prompt as one master shot with one camera move.
 7. If the tool has reference or element features (Kling elements and omni reference, Flow ingredients and characters), offer them to hold a character steady. Do not create references or characters without the user's approval, since they may cost credits.
 
@@ -122,9 +126,9 @@ Generate through a tool only when all three are true: the target matches a conne
 
 1. Call `flow_techniques`. Where a planned camera move matches a technique id (dolly zoom, orbit, FPV, crane up, and so on), pass that id as `technique`.
 2. Set `max_credits` on every scene in `flow_generate`. Pick a value that covers the quoted cost and not much more. Show it to the user.
-3. Show: model, duration, aspect (16:9 or 9:16 only), the quoted cost, and the `max_credits` you will pass. Ask: "Generate this one? (yes/no)". Wait.
-4. Only on yes: call `flow_generate` with `scenes[]` (prompt, aspect_ratio, duration, model, max_credits, technique). Use `flow_wait` to wait. Report the result. On failure ask; never auto-retry.
-5. Flow image generation costs 0 credits but still ask first.
+3. Show: model, duration, aspect (per `references/tool-flow.md`), the quoted cost, and the `max_credits` you will pass. Ask: "Generate this one? (yes/no)". Wait.
+4. `scenes[]` can batch several shots. Before calling, get either one yes that names the total `max_credits` across all scenes, or one yes per scene (one scene per call). Then call `flow_generate` with `scenes[]` (prompt, aspect_ratio, duration, model, max_credits, technique). Use `flow_wait` to wait. Report the result. On failure ask; never auto-retry.
+5. Ask before any other Flow generation too (images included).
 
 ### Files (Runway, general, no tool, or user declined)
 
@@ -157,8 +161,8 @@ When you find one:
 
 `/cinema audit <clip> [--prompt <file>]`
 
-1. Needs a local video file. If the path is missing, say so and ask for it. Quote the path in the shell command (paths with spaces are fine).
-2. Run: `node <skill-dir>/scripts/extract-frames.mjs "<clip>" [outDir]`. It prints the frame paths. If it reports ffmpeg missing, tell the user to install ffmpeg, or ask for 3 to 6 screenshots from the clip instead. If the file is missing or unreadable, relay the script's message.
+1. Needs a local video file. If the path is missing, say so and ask for it. Single-quote the path in the shell command and escape any embedded single quote as `'\''`.
+2. Run: `node <skill-dir>/scripts/extract-frames.mjs '<clip>' [outDir]`. It prints the frame paths. If it reports ffmpeg missing, tell the user to install ffmpeg, or ask for 3 to 6 screenshots from the clip instead. If the file is missing or unreadable, relay the script's message.
 3. View the frames. If the host cannot view images, ask for a short written description of the clip or say the clip audit is unavailable here.
 4. Get the reference to compare with: the `--prompt` file, a prompt pasted in chat, or the shot plan from earlier in this session. If none exists, ask for the intended prompt in one line.
 5. Compare against the clip section of `references/rubric.md`: shot size, angle, camera move, light direction and colour, weather intensity, face and prop drift, warped text, unwanted cuts.

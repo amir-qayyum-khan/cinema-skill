@@ -19,7 +19,7 @@ How to ask. Used by SKILL.md section 2b.
 
 ## Always ask (unless given)
 
-1. Aspect ratio: 1) 16:9  2) 9:16  3) 1:1  4) you choose. (Flow offers 16:9 and 9:16 only. Kling also offers 21:9 on some models. Check `tool-<target>.md` and drop options the tool lacks.)
+1. Aspect ratio: 1) 16:9  2) 9:16  3) 1:1  4) you choose. (Options per `references/tool-<target>.md`; drop any the tool lacks.)
 2. Mood: 1) Tense  2) Warm or tender  3) Epic or awe  4) you choose. Swap in other moods from `emotions.md` when the idea hints at them (melancholy, joy, dread, wonder). Use the matching `emotions.md` entry to pick techniques.
 
 Put these two in round 1. Add clip length as a third question when the tool has a duration range and the user gave none.
