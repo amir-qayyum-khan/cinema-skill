@@ -1,0 +1,34 @@
+[
+  {
+    "id": "fog",
+    "name": "fog",
+    "category": "atmosphere",
+    "definition": "d",
+    "effect": "e",
+    "when_to_use": "w",
+    "phrasing": "p",
+    "mistakes": [],
+    "example_prompt": "x",
+    "sources": [
+      {
+        "url": "https://example.com/a",
+        "title": "A",
+        "verified_on": "2026-11-01"
+      }
+    ],
+    "intensity": [
+      {
+        "level": "l1",
+        "phrasing": "p1"
+      },
+      {
+        "level": "l2",
+        "phrasing": "p2"
+      },
+      {
+        "level": "l3",
+        "phrasing": "p3"
+      }
+    ]
+  }
+]

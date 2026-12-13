@@ -1,0 +1,24 @@
+{
+  "general": {
+    "order": [
+      "subject"
+    ],
+    "max_words": 100,
+    "negative_prompt": false,
+    "durations": [
+      5
+    ],
+    "aspects": [
+      "16:9"
+    ],
+    "special_controls": [],
+    "notes": [],
+    "sources": [
+      {
+        "url": "https://example.com/a",
+        "title": "A",
+        "verified_on": "2026-11-01"
+      }
+    ]
+  }
+}
