@@ -2,13 +2,31 @@
 
 # Target: runway
 
-- Prompt order: camera shot and movement; subject; action (one clear verb); environment; lighting and look; supporting detail
+- Prompt order:
+  - camera shot and movement
+  - subject
+  - action (one clear verb)
+  - environment
+  - lighting and look
+  - supporting detail
 - Max words: 60
 - Negative prompt: false
-- Durations: Gen-4.5: 2-10 s (Runway help center, from a search excerpt; page returned 403); kling_4 via Runway API: 3-30 s; kling_4_flash: 3-20 s; seedance2_5: 4-30 s or auto
-- Aspects: 
-- Special controls: Camera and subject motion are both written in the prompt: Image to Video template The camera [motion] as the subject [action]; Timestamp prompting, for example [00:01] X occurs, then Y; Animate Frames (same image as first and last input for a still shot); Multi-Shot app for stitching separate beats; Text to Video (Gen-4.5) and Image to Video; Gen-4 Turbo is image to video only
-- Models: Gen-4.5 (gen4.5): current Runway text to video and image to video model; Gen-4 Turbo (gen4_turbo): image to video only; Also hosted in the Runway API: Kling 4.0 and 3.0, Seedance 2.5, Gemini Omni Flash 1.2, Veo 3.1, Aleph 2.0 (video editing), Act-Two
+- Durations:
+  - Gen-4.5: 2-10 s (Runway help center, from a search excerpt; page returned 403)
+  - kling_4 via Runway API: 3-30 s
+  - kling_4_flash: 3-20 s
+  - seedance2_5: 4-30 s or auto
+- Aspects:
+- Special controls:
+  - Camera and subject motion are both written in the prompt: Image to Video template The camera [motion] as the subject [action]
+  - Timestamp prompting, for example [00:01] X occurs, then Y
+  - Animate Frames (same image as first and last input for a still shot)
+  - Multi-Shot app for stitching separate beats
+  - Text to Video (Gen-4.5) and Image to Video; Gen-4 Turbo is image to video only
+- Models:
+  - Gen-4.5 (gen4.5): current Runway text to video and image to video model
+  - Gen-4 Turbo (gen4_turbo): image to video only
+  - Also hosted in the Runway API: Kling 4.0 and 3.0, Seedance 2.5, Gemini Omni Flash 1.2, Veo 3.1, Aleph 2.0 (video editing), Act-Two
 
 ## Notes
 - Runway Text to Video template: [Camera] shot of [subject] [action] in [environment]. [Supporting details]. The Runway guide says order matters far less than clarity, and no ideal length exists. Video descriptions need both visual and motion parts.

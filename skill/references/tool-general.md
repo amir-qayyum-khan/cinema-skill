@@ -2,12 +2,20 @@
 
 # Target: general
 
-- Prompt order: shot phrase (size, angle, movement); subject and action; setting; lighting and time of day; lens or look; one grade or mood
+- Prompt order:
+  - shot phrase (size, angle, movement)
+  - subject and action
+  - setting
+  - lighting and time of day
+  - lens or look
+  - one grade or mood
 - Max words: 40
 - Negative prompt: false
 - Durations: depends on the target tool; plan clips of 4-8 s
-- Aspects: 16:9; 9:16
-- Special controls: 
+- Aspects:
+  - 16:9
+  - 9:16
+- Special controls:
 
 ## Notes
 - Controller rule: shot phrase first, one written sentence, about 8 technical keywords at most, positive phrasing.

@@ -18,22 +18,31 @@ function renderEntry(e) {
   return L.join('\n');
 }
 
-const list = (v) => (Array.isArray(v) ? v.join('; ') : typeof v === 'object' ? Object.entries(v).map(([k, x]) => `${k}: ${x}`).join('; ') : String(v));
+const bullets = (v, pad) => {
+  if (v == null) return [];
+  if (Array.isArray(v)) return v.flatMap((x) => bullets(x, pad));
+  if (typeof v === 'object') return Object.entries(v).flatMap(([k, x]) => (x != null && typeof x === 'object' ? [`${pad}- ${k}:`, ...bullets(x, pad + '  ')] : [`${pad}- ${k}: ${x}`]));
+  return [`${pad}- ${v}`];
+};
 
 function renderTool(name, t, entries) {
   const L = [`# Target: ${name}`, ''];
   for (const [k, label] of [['order', 'Prompt order'], ['max_words', 'Max words'], ['negative_prompt', 'Negative prompt'], ['durations', 'Durations'], ['aspects', 'Aspects'], ['special_controls', 'Special controls'], ['models', 'Models']])
-    if (t[k] !== undefined) L.push(`- ${label}: ${list(t[k])}`);
-  if (t.notes?.length) L.push('', '## Notes', ...t.notes.map((n) => `- ${n}`));
+    if (t[k] != null) {
+      const v = t[k];
+      if (typeof v === 'object') L.push(`- ${label}:`, ...bullets(v, '  '));
+      else L.push(`- ${label}: ${v}`);
+    }
+  if (t.notes?.length) L.push('', '## Notes', ...bullets(t.notes, ''));
   L.push('', '## Sources (facts verified on the date shown)', ...t.sources.map((s) => `- ${s.title}: ${s.url} (verified_on ${s.verified_on})`));
   const tn = entries.filter((e) => e.tool_notes?.[name]);
   if (tn.length) L.push('', `## Catalogue entries with ${name}-specific notes`, ...tn.map((e) => `- ${e.name} (${e.id}): ${e.tool_notes[name]}`));
   return L.join('\n');
 }
 
-export function buildReferences(catDir, outDir) {
+export function buildReferences(catDir, outDir, { today = new Date() } = {}) {
   const cat = loadCatalogue(catDir);
-  const errs = validateCatalogue(cat, { minTotal: 0 });
+  const errs = validateCatalogue(cat, { minTotal: 0, today });
   if (errs.length) throw new Error(`Catalogue invalid, not building:\n${errs.join('\n')}`);
   mkdirSync(outDir, { recursive: true });
   const written = [];
@@ -44,17 +53,22 @@ export function buildReferences(catDir, outDir) {
     written.push(p);
     index.push(`- ${name}: ${desc}`);
   };
+  const DESC = {
+  failures: 'known model failures; read when planning around them and during clip audit.',
+  emotions: 'maps a feeling to camera, light and grade technique; read when the user names a mood.',
+};
   const cats = [...new Set(cat.entries.map((e) => e._file))];
   for (const c of cats) {
     const es = cat.entries.filter((e) => e._file === c);
-    put(`${c}.md`, `# ${c} (${es.length} entries)\n\n${es.map(renderEntry).join('\n\n')}`, `${es.length} ${c} entries; read when choosing or auditing ${c}.`);
+    put(`${c}.md`, `# ${c} (${es.length} entries)\n\n${es.map(renderEntry).join('\n\n')}`, DESC[c] ?? `${es.length} ${c} entries; read when choosing or auditing ${c}.`);
   }
   for (const t of TARGETS) if (cat.tools[t]) put(`tool-${t}.md`, renderTool(t, cat.tools[t], cat.entries), `${t} prompt format, limits and ${t}-specific notes; read when the target is ${t}.`);
   const names = (id) => cat.byId.get(id)?.name ?? id;
-  put('conflicts.md', `# Conflicting choices\n\n${cat.conflicts.map((c) => `- ${names(c.a)} (${c.a}) vs ${names(c.b)} (${c.b}): ${c.reason} Fix: ${c.fix}`).join('\n')}`, 'pairs of choices that contradict; read before finalising a prompt.');
+  put('conflicts.md', `# Conflicting choices\n\n${cat.conflicts.map((c) => `- ${names(c.a)} (${c.a}) vs ${names(c.b)} (${c.b}): ${c.reason} Fix: ${c.fix}`).join('\n')}`, 'contradicting choice pairs; check before finalising a prompt.');
+  index.push('- rubric.md (hand-written): self-check and audit scoring.', '- questions.md (hand-written): which questions to ask and when.', '- output.md (hand-written): file output format.');
   const body = `# Reference index\n\n${index.join('\n')}`;
   const p = join(outDir, 'index.md');
-  writeFileSync(p, `${HEADER}\n\n${body}\n- index.md: this file.\n`);
+  writeFileSync(p, `${HEADER}\n\n${body}\n`);
   written.push(p);
   return written;
 }

@@ -29,6 +29,16 @@
         "level": "l3",
         "phrasing": "p3"
       }
-    ]
+    ],
+    "ask": {
+      "question": "How thick is the fog?",
+      "options": [
+        "Thin",
+        "Thick"
+      ]
+    },
+    "tool_notes": {
+      "general": "fog note for general"
+    }
   }
 ]

@@ -2,13 +2,45 @@
 
 # Target: kling
 
-- Prompt order: subject (with description); subject movement; scene; camera language; lighting; atmosphere; audio and dialogue (3.0 and 4.0)
+- Prompt order:
+  - subject (with description)
+  - subject movement
+  - scene
+  - camera language
+  - lighting
+  - atmosphere
+  - audio and dialogue (3.0 and 4.0)
 - Max words: 120
 - Negative prompt: true
-- Durations: kling-video-v4_0: 3-30 s, whole seconds, default 10; kling-video-v4_0_flash: 3-20 s, 720p only; kling-video-v3_0 / v3_0_omni / v3_0_turbo: 3-15 s; kling-video-v2_6 / v2_5 / o1: 5 or 10 s
-- Aspects: 16:9; 9:16; 1:1; 21:9 (4.0 and 4.0 Flash only); Auto (Kling 4.0 guide)
-- Special controls: camera_control (API): type simple with config axes horizontal, vertical, pan, tilt, roll, zoom each -10 to 10 with one axis non-zero, or presets down_back, forward_up, right_turn_forward, left_turn_forward. Not exposed by the Kling MCP text_to_video tool.; prefer_multi_shots (smart multi-shot splitting): default true on kling-video-v3_0, false on v3_0_omni; Kling 4.0 guide says multi-shot is on by default; enable_audio (native audio on 2.5, 2.6, 3.0, 3.0 omni); audio_prompt and music_prompt on 2.5; hdr none or hdr (4.0, 1080p and 4k only; from the Kling MCP spec, not mentioned in the 4.0 guide, which marks only video extension to 2 minutes as coming soon); resolution 720p, 1080p, 4k (model dependent); omni reference: @Image1 / @Video1 asset roles, up to 15 references on 4.0 (omni_ref_video tool); keyframes (first, middle, last frame) on 4.0; motion control from a reference video or motion library
-- Models: kling-video-v4_0 (default in the Kling MCP); kling-video-v4_0_flash; kling-video-v3_0; kling-video-v3_0_omni; kling-video-v3_0_turbo; kling-video-o1; kling-video-v2_6; kling-video-v2_5
+- Durations:
+  - kling-video-v4_0: 3-30 s, whole seconds, default 10
+  - kling-video-v4_0_flash: 3-20 s, 720p only
+  - kling-video-v3_0 / v3_0_omni / v3_0_turbo: 3-15 s
+  - kling-video-v2_6 / v2_5 / o1: 5 or 10 s
+- Aspects:
+  - 16:9
+  - 9:16
+  - 1:1
+  - 21:9 (4.0 and 4.0 Flash only)
+  - Auto (Kling 4.0 guide)
+- Special controls:
+  - camera_control (API): type simple with config axes horizontal, vertical, pan, tilt, roll, zoom each -10 to 10 with one axis non-zero, or presets down_back, forward_up, right_turn_forward, left_turn_forward. Not exposed by the Kling MCP text_to_video tool.
+  - prefer_multi_shots (smart multi-shot splitting): default true on kling-video-v3_0, false on v3_0_omni; Kling 4.0 guide says multi-shot is on by default
+  - enable_audio (native audio on 2.5, 2.6, 3.0, 3.0 omni); audio_prompt and music_prompt on 2.5
+  - hdr none or hdr (4.0, 1080p and 4k only; from the Kling MCP spec, not mentioned in the 4.0 guide, which marks only video extension to 2 minutes as coming soon)
+  - resolution 720p, 1080p, 4k (model dependent)
+  - omni reference: @Image1 / @Video1 asset roles, up to 15 references on 4.0 (omni_ref_video tool)
+  - keyframes (first, middle, last frame) on 4.0
+  - motion control from a reference video or motion library
+- Models:
+  - kling-video-v4_0 (default in the Kling MCP)
+  - kling-video-v4_0_flash
+  - kling-video-v3_0
+  - kling-video-v3_0_omni
+  - kling-video-v3_0_turbo
+  - kling-video-o1
+  - kling-video-v2_6
+  - kling-video-v2_5
 
 ## Notes
 - Official text-to-video formula (kling.ai quickstart): Subject (with description) + Subject Movement + Scene (with description) + optional (Camera Language + Lighting + Atmosphere). Movement should be simple and fit a 5 s clip.

@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -21,9 +21,10 @@ export async function extractFrames(clipPath, outDir, { count = 8, ffmpegPath = 
   if (!existsSync(clip)) throw new Error(`Clip not found: ${clip}`);
   const probe = await ff(ffmpegPath, ['-hide_banner', '-i', clip]);
   const m = /Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/.exec(probe.stderr ?? '');
-  if (!m) throw new Error(`Could not read the duration of ${clip}; is it a valid video file?`);
+  if (!m) throw new Error(`Could not read the clip duration of ${clip} (Duration: N/A or not a valid video file).`);
   const dur = +m[1] * 3600 + +m[2] * 60 + +m[3];
   mkdirSync(outDir, { recursive: true });
+  for (const f of readdirSync(outDir)) if (/^frame-\d+\.jpg$/.test(f)) rmSync(join(outDir, f));
   const out = [];
   for (let i = 0; i < count; i++) {
     const file = join(outDir, `frame-${String(i + 1).padStart(2, '0')}.jpg`);

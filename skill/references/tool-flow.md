@@ -2,13 +2,34 @@
 
 # Target: flow
 
-- Prompt order: shot framing and camera motion; subject and character details; action; location and time; lighting; style; audio and dialogue (separate sentences or an Audio: line)
+- Prompt order:
+  - shot framing and camera motion
+  - subject and character details
+  - action
+  - location and time
+  - lighting
+  - style
+  - audio and dialogue (separate sentences or an Audio: line)
 - Max words: 100
 - Negative prompt: false
-- Durations: Omni 1.2 Flash: 3-15 s whole seconds with Plus, Pro or Ultra; 3-10 s on the free tier; Veo 3.1 - Lite: 4, 6 or 8 s for text, first frame and first-and-last frames; references 8 s only
-- Aspects: 16:9; 9:16
-- Special controls: Frames to Video (first and last frame); Ingredients / References to Video (up to 3 references in the Flow tool); Video to Video editing (Omni Flash only), up to 3 conversational edit turns; Omni Extend 3-10 s (subscribers, web); Veo 3.1 Lite cannot extend; Voices: preset voice, then type @Voice: name in the prompt (Omni Flash); Resolution 360p (one third the credits of 720p) or 720p; upscale to 1080p (4K on Ultra); flow_techniques ready-made camera phrases (dolly zoom, crash zoom, orbit 360, frozen time, speed ramp, FPV, pull-back reveal, static, handheld, lateral track, crane up, top-down); id passed as technique; max_credits cap per scene in flow_generate (default 25)
-- Models: Omni 1.2 Flash (Flow default video model since 2026-11-21); Veo 3.1 - Lite
+- Durations:
+  - Omni 1.2 Flash: 3-15 s whole seconds with Plus, Pro or Ultra; 3-10 s on the free tier
+  - Veo 3.1 - Lite: 4, 6 or 8 s for text, first frame and first-and-last frames; references 8 s only
+- Aspects:
+  - 16:9
+  - 9:16
+- Special controls:
+  - Frames to Video (first and last frame)
+  - Ingredients / References to Video (up to 3 references in the Flow tool)
+  - Video to Video editing (Omni Flash only), up to 3 conversational edit turns
+  - Omni Extend 3-10 s (subscribers, web); Veo 3.1 Lite cannot extend
+  - Voices: preset voice, then type @Voice: name in the prompt (Omni Flash)
+  - Resolution 360p (one third the credits of 720p) or 720p; upscale to 1080p (4K on Ultra)
+  - flow_techniques ready-made camera phrases (dolly zoom, crash zoom, orbit 360, frozen time, speed ramp, FPV, pull-back reveal, static, handheld, lateral track, crane up, top-down); id passed as technique
+  - max_credits cap per scene in flow_generate (default 25)
+- Models:
+  - Omni 1.2 Flash (Flow default video model since 2026-11-21)
+  - Veo 3.1 - Lite
 
 ## Notes
 - Credits per video at 720p (Flow tool): Omni 1.2 Flash 3 per second up to 10 s then 6 per second after; Veo 3.1 Lite 10 per clip; 360p a third. Always set max_credits and get user approval.
