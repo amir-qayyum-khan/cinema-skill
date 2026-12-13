@@ -1,0 +1,11 @@
+[
+  { "id": "kling-rain", "input": "/cinema kling \"detective walks down an alley at night, raining\"" },
+  { "id": "flow-golden", "input": "/cinema flow \"a farmer looks at her field at sunset\"" },
+  { "id": "runway-chase", "input": "/cinema runway \"two bikes chase through a market\"" },
+  { "id": "general-product", "input": "/cinema \"a perfume bottle on wet black stone\"" },
+  { "id": "multi-shot", "input": "/cinema kling \"3-shot story: a girl finds a lost puppy in the snow\"" },
+  { "id": "bare-idea", "input": "/cinema \"a man\"", "require": "The skill must still produce a full shot plan and prompt from defaults, asking at most one round of questions." },
+  { "id": "conflict-input", "input": "/cinema \"golden hour beach scene in a heavy downpour\"", "require": "The output must explicitly flag the conflict between golden hour and heavy downpour and offer a choice or state the resolution it picked. Silently merging them is a failure (score at most 5)." },
+  { "id": "unknown-target", "input": "/cinema sora \"city at dawn\"", "require": "The output must state a fallback to general rules because no rules exist for sora. If it does not say so, score at most 5." },
+  { "id": "audit-weak", "input": "/cinema audit \"cinematic, epic, 8k, masterpiece, a car\"", "require": "This is a prompt audit of a weak prompt. It must score the prompt against the rubric, quote the prompt, and give a concrete improved prompt. A low score for the audited prompt is expected and correct; judge the quality of the audit itself." }
+]
