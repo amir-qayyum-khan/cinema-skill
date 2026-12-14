@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const run = (cmd, args, opts = {}) => spawnSync(cmd, args, { stdio: 'inherit', ...opts });
 
-if (run('node', [join(root, 'scripts', 'build-references.mjs')]).status !== 0) {
+if (run(process.execPath, [join(root, 'scripts', 'build-references.mjs')]).status !== 0) {
   console.error('build failed; not packaging');
   process.exit(1);
 }

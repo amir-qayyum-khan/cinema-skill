@@ -1,17 +1,16 @@
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
+import { spawn } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const run = promisify(execFile);
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const NO_GEN = ' Do not generate; write files only.';
 const TIMEOUT_MS = 600000;
+const DISALLOWED_TOOLS = ['mcp__flow', 'mcp__claude_ai_kling_ai', 'mcp__kling_ai', 'mcp__elevenlabs', 'mcp__blender'];
 
 export function parseScore(text) {
-  const m = [...String(text).matchAll(/SCORE:\s*(\d+(?:\.\d+)?)/g)].pop();
+  const m = [...String(text).matchAll(/SCORE:\s*(\d+)(?![.\d])/g)].pop();
   if (!m) return null;
   const n = Number(m[1]);
   return n >= 0 && n <= 10 ? n : null;
@@ -25,7 +24,8 @@ export function summarize(results, threshold = 8) {
 // Prompt goes first: --disallowedTools is variadic and would swallow a trailing positional.
 // Credit safety: strict-mcp-config drops every configured MCP server, the deny list is a second guard.
 export function buildClaudeArgs(prompt, { pluginDir, model } = {}) {
-  const args = ['-p', prompt, '--strict-mcp-config', '--disallowedTools', 'mcp__flow', 'mcp__claude_ai_kling_ai', '--permission-mode', 'acceptEdits'];
+  const args = prompt != null ? ['-p', prompt] : ['-p'];
+  args.push('--strict-mcp-config', '--disallowedTools', ...DISALLOWED_TOOLS, '--permission-mode', 'acceptEdits');
   // The skill reads references/ from the plugin dir, which sits outside the case cwd.
   if (pluginDir) args.push('--plugin-dir', pluginDir, '--add-dir', pluginDir);
   if (model) args.push('--model', model);
@@ -57,9 +57,37 @@ function collectFiles(dir, base = dir) {
   return out;
 }
 
-async function claude(prompt, opts, cwd) {
-  const { stdout } = await run('claude', buildClaudeArgs(prompt, opts), { cwd, timeout: TIMEOUT_MS, maxBuffer: 1 << 26 });
-  return stdout;
+function claude(prompt, opts, cwd) {
+  return new Promise((resolvePromise, rejectPromise) => {
+    const child = spawn('claude', buildClaudeArgs(null, opts), { cwd, stdio: ['pipe', 'pipe', 'pipe'] });
+    const chunks = [];
+    const errChunks = [];
+    let settled = false;
+    const finish = (err, out) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (err) rejectPromise(err);
+      else resolvePromise(out);
+    };
+    const timer = setTimeout(() => {
+      child.kill('SIGTERM');
+      finish(new Error(`claude timed out after ${TIMEOUT_MS}ms`));
+    }, TIMEOUT_MS);
+    child.stdout.on('data', (d) => chunks.push(d));
+    child.stderr.on('data', (d) => errChunks.push(d));
+    child.on('error', (err) => finish(err));
+    child.on('close', (code) => {
+      const stdout = Buffer.concat(chunks).toString('utf8');
+      if (code !== 0) {
+        const stderr = Buffer.concat(errChunks).toString('utf8');
+        finish(new Error(`claude exited with ${code}: ${stderr || stdout}`.slice(0, 2000)));
+      } else {
+        finish(null, stdout);
+      }
+    });
+    child.stdin.end(prompt);
+  });
 }
 
 async function runCase(c, pluginDir, rubric) {
