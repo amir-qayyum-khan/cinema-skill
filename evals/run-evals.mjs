@@ -80,6 +80,7 @@ async function runCase(c, pluginDir, rubric) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const only = process.argv[2];
   const cases = JSON.parse(readFileSync(join(ROOT, 'evals', 'cases.json'), 'utf8')).filter((c) => !only || c.id === only);
+  if (!cases.length) { console.error(`no eval case "${only}"`); process.exit(2); }
   const rubric = readFileSync(join(ROOT, 'skill', 'references', 'rubric.md'), 'utf8');
   const pluginDir = makePlugin();
   const results = [];

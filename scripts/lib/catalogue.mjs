@@ -37,6 +37,7 @@ function checkSources(label, sources, errs, today, maxAgeDays) {
     }
     const t = DATE.test(s.verified_on ?? '') ? Date.parse(s.verified_on) : NaN;
     if (Number.isNaN(t)) errs.push(`${label}: source verified_on must be YYYY-MM-DD (${s.url})`);
+    else if (t > today + DAY) errs.push(`${label}: verified_on in the future (${s.url})`);
     else if ((today - t) / DAY > maxAgeDays) errs.push(`${label}: stale source ${s.url} verified_on ${s.verified_on}`);
   }
 }

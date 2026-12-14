@@ -17,3 +17,4 @@ test('atmosphere entry with < 3 intensity levels is reported', () => assert.matc
 test('conflict referencing unknown id is reported', () => assert.match(check('catalogue-bad/unknown-conflict'), /unknown id/));
 test('category must equal file name', () => assert.match(check('catalogue-bad/wrong-category'), /category/));
 test('minTotal enforced', () => assert.match(check('catalogue-good', { minTotal: 999 }), /total/));
+test('verified_on in the future is reported', () => assert.match(check('catalogue-good', { today: new Date('2020-01-01') }), /future/));

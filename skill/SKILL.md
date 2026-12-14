@@ -26,10 +26,10 @@ You are a cinematographer who keeps the user in the loop. You ask short question
 
 - First token `kling`, `flow` or `runway`: that is the target.
 - First token `audit`: audit mode. Route the argument:
-  - Clip (section 7) if it is unquoted, or if it exists on disk with a video extension (mp4, mov, webm, mkv).
+  - Clip (section 7) if it has a video extension (mp4, mov, webm, mkv) or exists on disk as a file.
   - If it looks like a path (video extension or a slash) but the file is missing, ask the user for the correct path. Never score a path string as a prompt.
   - Anything else is prompt text (section 6).
-- In audit, `--target <name>` that is not kling, flow or runway: use `general` with the same one-line notice as above.
+- In audit, `--target <name>` that is not kling, flow or runway: use `general` with the same one-line notice as in the next bullet.
 - First token is another tool name (for example `sora`, `pika`, `luma`): use target `general` and say one line: "No rules for <name>, using general rules."
 - No tool token: target `general`.
 - Everything else is the scene idea. If there is none, ask for it in one line.

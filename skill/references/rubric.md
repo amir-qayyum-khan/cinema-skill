@@ -59,7 +59,7 @@ Tool facts (order, limits, negatives) come from `tool-<target>.md`.
 11. **Aspect ratio set**
     - pass: ratio is given and is one the tool supports.
     - weak: given but not checked against the tool, or in a field that is not set.
-    - fail: missing, or unsupported by the target (21:9 on Flow).
+    - fail: missing, or unsupported by the target (a ratio not in the Aspects list of tool-<target>.md).
 
 12. **Target-tool order respected**
     - pass: parts appear in the order in `tool-<target>.md`.
