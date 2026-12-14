@@ -1,0 +1,38 @@
+[
+  {
+    "id": "lens-35",
+    "name": "lens-35",
+    "category": "lenses",
+    "definition": "d",
+    "effect": "e",
+    "when_to_use": "w",
+    "phrasing": "p",
+    "mistakes": [],
+    "example_prompt": "x",
+    "sources": [
+      {
+        "url": "https://example.com/a",
+        "title": "A",
+        "verified_on": "2026-11-01"
+      }
+    ]
+  },
+  {
+    "id": "lens-35",
+    "name": "lens-35",
+    "category": "lenses",
+    "definition": "d",
+    "effect": "e",
+    "when_to_use": "w",
+    "phrasing": "p",
+    "mistakes": [],
+    "example_prompt": "x",
+    "sources": [
+      {
+        "url": "https://example.com/a",
+        "title": "A",
+        "verified_on": "2026-11-01"
+      }
+    ]
+  }
+]

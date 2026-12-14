@@ -1,1 +1,5 @@
 .superpowers/
+dist/
+cinema-out/
+evals/results/
+node_modules/
