@@ -5,6 +5,7 @@ A researched cinematography catalogue and the `/cinema` skill. It helps you writ
 [![I Built a Cinema Skill for Claude Code: Real Camera Language for AI Video Prompts](https://img.youtube.com/vi/pB-3bgPdO_0/maxresdefault.jpg)](https://youtu.be/pB-3bgPdO_0)
 
 Watch the walkthrough on YouTube: https://youtu.be/pB-3bgPdO_0
+Browse the full cinematography guide: https://cinema.swiftwf.com/
 
 ## What it does
 

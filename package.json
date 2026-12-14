@@ -2,6 +2,7 @@
   "name": "cinema-skill",
   "version": "0.1.0",
   "description": "Researched cinematography catalogue and /cinema skill for AI video prompts",
+  "homepage": "https://cinema.swiftwf.com/",
   "type": "module",
   "license": "MIT",
   "engines": { "node": ">=24" },
