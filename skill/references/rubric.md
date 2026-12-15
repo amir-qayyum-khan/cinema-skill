@@ -71,10 +71,15 @@ Tool facts (order, limits, negatives) come from `tool-<target>.md`.
     - weak: a risk exists but is softened (small face in wide shot, unimportant).
     - fail: the prompt depends on a known weak spot: hero face in a wide shot, fine hand action, readable on-screen text, exact counts, complex physics.
 
-14. **Multi-shot: style bible repeated**
-    - pass: character block, palette, lens and grade appear verbatim in every shot.
-    - weak: repeated but reworded.
-    - fail: missing in one or more shots, or no bible. Mark not applicable for a single shot and leave it out of the score.
+14. **Multi-shot: style bible and continuity joins**
+    - pass: character block, palette, lens and grade appear verbatim in every shot, and consecutive shots carry a continuity join (screen direction, light/wardrobe match, or cut trigger).
+    - weak: bible repeated but reworded, or continuity joins between shots are missing.
+    - fail: bible missing in one or more shots, no bible, or consecutive shots contradict screen direction or light without a story change. Mark not applicable for a single shot and leave it out of the score.
+
+15. **Audio and dialogue match target support**
+    - pass: audio/dialogue cues match `tool-<target>.md` when sound is part of the scene on an audio-capable target (`flow` `Audio:` line or separate sentence; `kling` 3.0/4.0 quoted speech or ambient cues), or audio is omitted on silent-only targets (Runway Gen-4.5).
+    - weak: sound or speech is clearly implied by the scene on an audio-capable target (`flow`, `kling` 3.0/4.0) but left out, or formatted loosely.
+    - fail: audio/dialogue cues are written for a silent-only target (Runway Gen-4.5), or dialogue breaks target formatting. Mark not applicable when the target is `general` and no audio is requested, and leave it out of the score.
 
 ## Scoring (out of 10)
 
