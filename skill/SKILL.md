@@ -64,11 +64,11 @@ Show the plan in plain language before writing any prompt. Use this layout, one 
 Shot 1 of N  (about X s)
 Shot size / angle:  ...
 Lens / depth:       ...
-Camera move / rig:  ... (include rig from rigs.md when support/stabilization feel matters)
+Camera move / rig / speed:  ... (4-layer movement: camera move + subject blocking + environmental motion + speed: locked-off, slow/glacial, steady/measured, brisk/energetic, or whip/kinetic; include rig from rigs.md when support/stabilization feel matters)
 Light:              source, direction, colour
 Atmosphere:         type and intensity
 Grade / mood:       ...
-Beats:              what happens, in order
+Beats (with endpoint):      what happens in order, and where each motion settles so the clip does not loop or warp
 Audio:              ambient, SFX or dialogue (if target supports audio; else omit)
 Continuity join:    screen direction, light/wardrobe match, cut trigger (multi-shot only)
 ```
@@ -83,6 +83,8 @@ Ask: "Approve, or tell me what to change?" Wait. Do not write the prompt until t
 
 - Follow the prompt order, word limit and negative-prompt support in `tool-<target>.md`. Take the order from the file, not from memory.
 - One shot size, one camera move, one light setup, one atmosphere with an intensity word from the catalogue's intensity ladder.
+- State camera and action speed from the 5-level scale (`locked-off`, `slow/glacial`, `steady/measured`, `brisk/energetic`, `whip/kinetic`) and where motion settles (motion endpoint) so clips do not loop or warp.
+- Image-to-Video & Element/Reference mode: when using `image_to_video` or Kling `omni_ref_video` with a saved Element (`<<<id>>>`), focus the prompt on motion, physics, camera movement, and light interaction instead of re-describing static appearance already locked in the reference; when references or Elements are attached on Kling 4.0, follow Kling 4.0 Omni-Ref order (`[Asset roles] -> [Overall settings] -> [Sequence of events with timestamps] -> [Audio]`).
 - At most about 8 technical keywords. Use the catalogue `Phrasing:` strings as a base.
 - Set the aspect ratio. Set the duration inside the tool's limits.
 - For audio-capable targets (`flow`, `kling` 3.0/4.0), include concise ambient, SFX, or quoted dialogue cues per `tool-<target>.md` when the scene calls for sound; omit audio cues for targets without embedded audio (such as Runway Gen-4.5).
@@ -104,7 +106,14 @@ Use when the idea has more than one shot, or the user asks for a sequence.
 4. Give each shot its own size, angle and move plus a one-line `Continuity join` (screen direction, matching wardrobe/light, and the movement or glance that bridges to the next cut), while keeping lens, grade and light direction locked unless the story changes them.
 5. Inside a shot, use timestamped beats only if the tool takes them (see `tool-<target>.md`). Label format per `references/tool-<target>.md`.
 6. For one continuous take, say so in the prompt as one master shot with one camera move.
-7. If the tool has reference or element features (Kling elements and omni reference, Flow ingredients and characters), offer them to hold a character steady. Do not create references or characters without the user's approval, since they may cost credits.
+7. Character hold is optional and differs per target. Offer the matching method; do not create references, Elements or characters without the user's approval, since they may cost credits.
+
+   | Target | Method |
+   |---|---|
+   | kling | Saved Element via `omni_ref_video` (see Kling section below) |
+   | flow | Ingredients / References to Video (up to 3 images), or Frames to Video with a first frame; `@Voice: name` for a voice on Omni Flash |
+   | runway | Image to Video from the person's photo as start frame (prompt describes motion only), or Animate Frames for a still shot; no saved subjects |
+   | general | Repeat the style bible text verbatim; use a first-frame image if the tool allows one |
 
 ## 4. Output: generate or write files
 
@@ -112,7 +121,7 @@ Detect tools by name suffix, since the host prefix varies (`mcp__claude_ai_kling
 
 | Target | Look for tools ending in | Notes |
 |---|---|---|
-| kling | `kling_ai__who_am_i`, `kling_ai__text_to_video`, `kling_ai__image_to_video`, `kling_ai__query_tasks` | |
+| kling | `kling_ai__who_am_i`, `kling_ai__text_to_video`, `kling_ai__image_to_video`, `kling_ai__omni_ref_video`, `kling_ai__element_list`, `kling_ai__element_get`, `kling_ai__query_tasks` | |
 | flow | `flow__flow_generate`, `flow__flow_techniques`, `flow__flow_wait` | |
 | runway | none | files only |
 | general | none | files only |
@@ -123,8 +132,8 @@ Generate through a tool only when all three are true: the target matches a conne
 
 1. Call `who_am_i` first. It tells you the model names and how to fill `model`, `arguments` and `inputs`. Read the model from it. If its version looks newer than `tool-kling.md`, tell the user the local notes may be stale.
 2. Map settings to the tool's real arguments (aspect, duration, resolution, model). If the tool has no argument for something (for example negative prompt or `camera_control`), fold it into the prompt text in positive wording, and say so.
-3. Show: target, model, duration, aspect, cost if quoted. Ask: "Generate this one? (yes/no)". Wait.
-4. Only on yes: call `text_to_video` (or `image_to_video` when the user supplied a start image).
+3. Saved Elements are optional (Kling only). If used: call `element_get` first and read its `type`; use `omni_ref_video`; put `<<<id>>>` in the prompt; pass `elements` as a JSON-array string `[{"id":"<id>","bindName":"subject","type":"image"}]` (`type` is `image` or `video`, taken from `element_get`; a missing `type` or `bindName` is rejected before any task is created). Video Elements work only on `image_to_video` with v3_0 / v3_0_omni. Flash models cap at 20 s and 720p, so split longer films into several tasks. Always include the live model's billing disclosure (for example per-second billing and whether input video duration counts toward total billed duration on `kling-video-v4_0` / `v4_0_flash`) alongside target, model, duration, aspect, resolution, and cost if quoted. Ask: "Generate this one? (yes/no)". Wait.
+4. Only on yes: call `omni_ref_video` (when Elements or mixed references are used), `image_to_video` (when the user supplied a start image), or `text_to_video`.
 5. Poll with `query_tasks` at sensible gaps. Report the result URL and what you did. On failure, timeout or an odd result: report, ask whether to retry or change something. Never resubmit.
 
 ### Flow

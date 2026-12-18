@@ -16,9 +16,9 @@ Tool facts (order, limits, negatives) come from `tool-<target>.md`.
    - weak: two sizes joined with "to" and no move that explains the change (wide to close-up).
    - fail: two or more conflicting sizes (extreme wide and extreme close-up).
 
-3. **One camera move**
-   - pass: one move, or a deliberately static frame.
-   - weak: two moves in a chain that one clip can hold (push-in then tilt up) in a short clip.
+3. **One camera move with speed & endpoint**
+   - pass: one move (or a deliberately static frame), with explicit speed/pacing (`locked-off`, `slow/glacial`, `steady`, `brisk`, or `whip`) and a clear motion endpoint where action settles.
+   - weak: two moves in a chain that one clip can hold (push-in then tilt up) in a short clip, or missing speed / unended looping motion.
    - fail: three or more moves, or a static camera plus a move.
 
 4. **Lens stated when depth matters**
@@ -62,8 +62,8 @@ Tool facts (order, limits, negatives) come from `tool-<target>.md`.
     - fail: missing, or unsupported by the target (a ratio not in the Aspects list of tool-<target>.md).
 
 12. **Target-tool order respected**
-    - pass: parts appear in the order in `tool-<target>.md`.
-    - weak: right parts, order slightly off.
+    - pass: parts appear in the order in `tool-<target>.md` (or Kling 4.0 Omni-Ref order `Asset roles -> Overall settings -> Timestamped sequence -> Audio` when references/Elements are attached). For Image-to-Video or saved Elements, prompt focuses on motion, camera, and light rather than re-describing static appearance from the reference.
+    - weak: right parts, order slightly off, or I2V/Element prompt unnecessarily re-describes static traits locked in the image/Element.
     - fail: key parts missing or reversed (Kling: camera language before the subject; Flow: framing buried at the end). For `general`, one shot-first sentence passes.
 
 13. **Known failure modes avoided**
@@ -75,6 +75,7 @@ Tool facts (order, limits, negatives) come from `tool-<target>.md`.
     - pass: character block, palette, lens and grade appear verbatim in every shot, and consecutive shots carry a continuity join (screen direction, light/wardrobe match, or cut trigger).
     - weak: bible repeated but reworded, or continuity joins between shots are missing.
     - fail: bible missing in one or more shots, no bible, or consecutive shots contradict screen direction or light without a story change. Mark not applicable for a single shot and leave it out of the score.
+    - Character hold is optional: a saved Element (Kling), Ingredients (Flow), a start-frame photo (Runway) or the verbatim bible text all count. Do not mark a prompt down for lacking Elements.
 
 15. **Audio and dialogue match target support**
     - pass: audio/dialogue cues match `tool-<target>.md` when sound is part of the scene on an audio-capable target (`flow` `Audio:` line or separate sentence; `kling` 3.0/4.0 quoted speech or ambient cues), or audio is omitted on silent-only targets (Runway Gen-4.5).
