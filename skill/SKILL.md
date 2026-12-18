@@ -54,7 +54,7 @@ Follow `references/questions.md`. Summary:
 - Every question has numbered options and "you choose" as the last option. Accept "1,3,2", a short word, or free text.
 - Always ask aspect ratio and mood unless the user already gave them.
 - Ask only about elements that are present or about gaps that change the result. Use the `Ask:` line of the matching catalogue entry (`atmosphere.md`, `lighting.md`, `time-of-day.md`) for the wording and options.
-- "You choose" means pick the best fit yourself, and say what you picked in the shot plan.
+- "You choose" means pick the best fit yourself, and say what you picked in the shot plan. Never claim the user said "you choose" unless they actually wrote it; in single-turn or non-interactive runs, state `"Default picked: ..."` instead.
 
 ### 2c. Shot plan
 
@@ -159,16 +159,16 @@ When you find one:
 1. Name both sides in plain words.
 2. Give the fix from the file as numbered options, with "you choose" last.
 3. Do not continue until the user picks, or says "you choose".
-4. Apply the pick and keep the other side out of the prompt.
+4. Apply the pick and drop the other side completely—never blend both sides with a workaround.
 
 ## 6. Prompt audit
 
 `/cinema audit "<text>" [--target kling]`
 
 1. Target comes from `--target`, else `general`. Read `tool-<target>.md`.
-2. Score every item in `references/rubric.md` (checks 1 to 15) as pass, weak or fail, each with a one-line reason quoting the prompt.
+2. Read `references/conflicts.md` and `references/failures.md`. Score every item in `references/rubric.md` (checks 1 to 15) as pass, weak or fail, each with a one-line reason quoting the prompt. Score any triggered failure in `failures.md` (such as `fail-keyword-overload`) as `fail`, not `weak`.
 3. List conflicts found (against `conflicts.md`) and failure modes at risk (against `failures.md`).
-4. Overall score out of 10 (method in `rubric.md`).
+4. Overall score out of 10 (method in `rubric.md`). Format the report using the exact `Audit report layout` in `references/rubric.md`, starting with `Target: <target>   Rules verified_on: <date>` and numbered check lines (`1  pass   <reason>`).
 5. Offer a rewrite for the target. Show it, ask whether the user wants it, and offer to continue with the create flow. Do not generate.
 
 ## 7. Clip audit
